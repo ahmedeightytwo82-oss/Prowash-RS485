@@ -1,0 +1,20 @@
+# site_id: ESP only (not in master EEPROM, not in record structs)
+
+esp_external_eeprom_24lc256:
+  config_magic_addr: 4
+  site_id_addr: 5
+  config_magic: 0xA5
+  default_site_id: 1
+  api:
+    load: loadSiteConfig
+    save: saveSiteConfig
+
+usage:
+  json_site_id: read from siteId variable (EEPROM on ESP)
+  master_records: no site_id field; master does not add site_id to JSON
+  future_sync: optional one-shot UART frame to ESP saveSiteConfig() when site changes
+
+car_record_wire_format:
+  owner_name_bytes: 25
+  mobile_bytes: 4
+  json_mobile: leading '0' + digits via mobileToString()

@@ -1,0 +1,79 @@
+MASTER → ESP FLOW
+1. ATMEGA sends framed records to ESP32 over UART.
+
+2. ESP32 receives bytes using Serial2.
+
+3. Parser validates:
+   - Header
+   - Length
+   - CRC16
+   - End byte
+
+4. FrameTypeHandle():
+   - validates payload
+   - checks session window
+   - selects target table
+
+5. Record stored in EEPROM table:
+   - new session -> pushIndex()
+   - existing session -> writeByIndex()
+
+6. sessionID==0 means empty slot.
+
+7. Tables are circular indexed storage.
+
+===================================================
+
+=================UPLOAD FLOW=====================
+
+1. ESP waits upload interval.
+
+2. processUpload() starts FSM.
+
+3. STATE_FILL:
+   - peek() gets pending records
+   - convert() builds JSON
+   - append to jsonBuffer
+
+4. STATE_SEND:
+   - single HTTP POST
+   - batch upload
+
+5. On success:
+   - updateMeta()
+   - records considered uploaded
+
+6. If current table finished:
+   - move to next table in EprmTables[]
+
+7. Upload process ends only after all tables are checked.
+===========================
+==================RECORD VALIDITY=======================
+- First 2 bytes of every record contain a mandatory non-zero identifier.
+- identifier==0 means:
+    - empty slot
+    - erased record
+    - invalid record
+
+- This allows:
+    - easy empty detection
+    - corruption filtering
+    - EEPROM recovery scanning
+
+================================
+=================EEPROM TABLE CONCEPT=====================
+- Tables use circular storage.
+- head = upload/read position.
+- tail = append position.
+- count = valid pending records.
+- writeByIndex() updates fixed slot.
+- pushIndex() behaves like append.
+
+=======================================================
+=======================SESSION RULES=================================
+- sessionID used as indexed key.
+- index = sessionID % maxRecords.
+- old sessions rejected.
+- huge future jumps rejected.
+- latestSessionID tracks valid window.
+===================================

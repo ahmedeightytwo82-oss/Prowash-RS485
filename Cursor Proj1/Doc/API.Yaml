@@ -1,0 +1,67 @@
+
+url:/webhooks/cars/store
+json post : 
+            [
+               {
+                "id": "ا ب ت 111",
+                "owner": "car 1",
+                "mob": "01289882588",
+                "site_id" :  1
+              }
+            ]
+
+
+url:/webhooks/time/stamps/store
+json post : 
+            [
+              {
+                "unit_id": 1,
+                "session_start_time": "2026-02-03 09:00:00",
+                "session_end_time": "2026-02-03 10:00:00",
+                "operator_id": 1,
+                "car_id": "ا ب ت 111",
+                "site_id" :  1
+              }
+              
+             ]
+             
+url:/webhooks/consumptions/store
+json post : 
+            [
+              {
+                "date": "2026-02-03T09:30:00Z",
+                "car_id": "ب ت 88",
+                "site_id": 1,
+                "shift_mgr_id": 1,
+                "operator_id": 1,
+                "total_time": 45,
+                "water": 120,
+                "air": 30,
+                "electric": 15,
+                "chemical1": 5,
+                "chemical2": 3,
+                "chemical3": 0,
+                "chemical4": 2,
+                "chemical5": 0,
+                "polish1": 1,
+                "polish2": 0,
+                "polish3": 0,
+                "polish4": 0,
+                "ppf_body": "test",
+                "ppf_glass": "test11"
+              }
+            ]
+
+url:webhooks/event/store    #old ver need update but wait back End developer
+json post :
+            [
+               {
+                "id":7, //auto incrment in updated Ver
+                "date": "2025-4-20",
+                "time": "12:02:02",
+                "site_id" :  1,
+                "u_id" :  1
+              }             
+            ]
+
+
